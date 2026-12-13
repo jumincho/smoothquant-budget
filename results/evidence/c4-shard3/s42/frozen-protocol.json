@@ -1,0 +1,2924 @@
+{
+  "code_revision": "a91f4fc083ed4daece577a23b460515499415c67128ba4676b710d050fafd773",
+  "model_id": "facebook/opt-1.3b",
+  "model_revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+  "profile_id": "budgeted_both_w8a8",
+  "seed": 42,
+  "scale_sha256": "26fc296abf3dbfb6e2e72e7248849b5e81c1feff8b0163a6f93d108207eba959",
+  "range_sha256": "258810c232cac096f5a865aa40a8694989bb7d73ef036054c2002278de120968",
+  "dev_data_sha256": "70d382f6ea125888456ee10d66bcee81f16559d587d7dae886b6f45413daa640",
+  "coverage_sha256": "68153a6079ffa4fffb6063f4f24d048aedd10e7a6baf18211ea416236401c26a",
+  "policy": {
+    "fine_kind": "both",
+    "groups_per_role": 4,
+    "teacher_buckets": 32,
+    "position_stride": 16,
+    "supervised_weight": 0.25,
+    "tail_weight": 0.25,
+    "block_objective": "residual",
+    "selected_method": "Budget_BlockRanked",
+    "development_comparator": "Budget_BlockRanked",
+    "minimum_dev_gain": 0.0005,
+    "budget": {
+      "extra_weight_scales": 57328,
+      "extra_activation_scales_per_window": 14308
+    },
+    "budget_unit": "Additional grid scales, counting each replaced projection input and quantized QKV output separately",
+    "guard": "Compare task-ranked mapping and matched uniform mapping on whole-model independent guard mean and tail"
+  },
+  "methods": {
+    "F": {
+      "alpha": null,
+      "group_options": {},
+      "fine_groups": [],
+      "preparation": {},
+      "validation_mean_nll": 2.670580901278442
+    },
+    "SQ": {
+      "alpha": {
+        "layers.0.qkv": 0.5,
+        "layers.0.fc1": 0.5,
+        "layers.1.qkv": 0.5,
+        "layers.1.fc1": 0.5,
+        "layers.2.qkv": 0.5,
+        "layers.2.fc1": 0.5,
+        "layers.3.qkv": 0.5,
+        "layers.3.fc1": 0.5,
+        "layers.4.qkv": 0.5,
+        "layers.4.fc1": 0.5,
+        "layers.5.qkv": 0.5,
+        "layers.5.fc1": 0.5,
+        "layers.6.qkv": 0.5,
+        "layers.6.fc1": 0.5,
+        "layers.7.qkv": 0.5,
+        "layers.7.fc1": 0.5,
+        "layers.8.qkv": 0.5,
+        "layers.8.fc1": 0.5,
+        "layers.9.qkv": 0.5,
+        "layers.9.fc1": 0.5,
+        "layers.10.qkv": 0.5,
+        "layers.10.fc1": 0.5,
+        "layers.11.qkv": 0.5,
+        "layers.11.fc1": 0.5,
+        "layers.12.qkv": 0.5,
+        "layers.12.fc1": 0.5,
+        "layers.13.qkv": 0.5,
+        "layers.13.fc1": 0.5,
+        "layers.14.qkv": 0.5,
+        "layers.14.fc1": 0.5,
+        "layers.15.qkv": 0.5,
+        "layers.15.fc1": 0.5,
+        "layers.16.qkv": 0.5,
+        "layers.16.fc1": 0.5,
+        "layers.17.qkv": 0.5,
+        "layers.17.fc1": 0.5,
+        "layers.18.qkv": 0.5,
+        "layers.18.fc1": 0.5,
+        "layers.19.qkv": 0.5,
+        "layers.19.fc1": 0.5,
+        "layers.20.qkv": 0.5,
+        "layers.20.fc1": 0.5,
+        "layers.21.qkv": 0.5,
+        "layers.21.fc1": 0.5,
+        "layers.22.qkv": 0.5,
+        "layers.22.fc1": 0.5,
+        "layers.23.qkv": 0.5,
+        "layers.23.fc1": 0.5
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.5,
+          "shift": 0,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [],
+      "preparation": {
+        "shared_calibration": 5.050277980975807
+      },
+      "validation_mean_nll": 2.6952229712573983
+    },
+    "Shift_Tuned": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401
+      },
+      "validation_mean_nll": 2.6865422730343216
+    },
+    "Fine_All": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [
+        "layers.0.fc1",
+        "layers.0.qkv",
+        "layers.1.fc1",
+        "layers.1.qkv",
+        "layers.10.fc1",
+        "layers.10.qkv",
+        "layers.11.fc1",
+        "layers.11.qkv",
+        "layers.12.fc1",
+        "layers.12.qkv",
+        "layers.13.fc1",
+        "layers.13.qkv",
+        "layers.14.fc1",
+        "layers.14.qkv",
+        "layers.15.fc1",
+        "layers.15.qkv",
+        "layers.16.fc1",
+        "layers.16.qkv",
+        "layers.17.fc1",
+        "layers.17.qkv",
+        "layers.18.fc1",
+        "layers.18.qkv",
+        "layers.19.fc1",
+        "layers.19.qkv",
+        "layers.2.fc1",
+        "layers.2.qkv",
+        "layers.20.fc1",
+        "layers.20.qkv",
+        "layers.21.fc1",
+        "layers.21.qkv",
+        "layers.22.fc1",
+        "layers.22.qkv",
+        "layers.23.fc1",
+        "layers.23.qkv",
+        "layers.3.fc1",
+        "layers.3.qkv",
+        "layers.4.fc1",
+        "layers.4.qkv",
+        "layers.5.fc1",
+        "layers.5.qkv",
+        "layers.6.fc1",
+        "layers.6.qkv",
+        "layers.7.fc1",
+        "layers.7.qkv",
+        "layers.8.fc1",
+        "layers.8.qkv",
+        "layers.9.fc1",
+        "layers.9.qkv"
+      ],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401
+      },
+      "validation_mean_nll": 2.6760430270678377
+    },
+    "Budget_Uniform": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [
+        "layers.15.fc1",
+        "layers.15.qkv",
+        "layers.21.fc1",
+        "layers.21.qkv",
+        "layers.3.fc1",
+        "layers.3.qkv",
+        "layers.9.fc1",
+        "layers.9.qkv"
+      ],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401
+      },
+      "validation_mean_nll": 2.686556089181023
+    },
+    "Budget_BlockRanked": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [
+        "layers.10.fc1",
+        "layers.15.qkv",
+        "layers.17.fc1",
+        "layers.22.fc1",
+        "layers.23.fc1",
+        "layers.23.qkv",
+        "layers.4.qkv",
+        "layers.5.qkv"
+      ],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401,
+        "block_ranking": 1.3247482448350638
+      },
+      "validation_mean_nll": 2.6789478686457744
+    },
+    "Budget_TaskRanked": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [
+        "layers.16.fc1",
+        "layers.18.fc1",
+        "layers.19.qkv",
+        "layers.2.qkv",
+        "layers.23.fc1",
+        "layers.23.qkv",
+        "layers.7.qkv",
+        "layers.9.fc1"
+      ],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401,
+        "task_ranking": 15.892166674137115
+      },
+      "validation_mean_nll": 2.6807481659368526
+    },
+    "Budget_TaskGuarded": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [
+        "layers.16.fc1",
+        "layers.18.fc1",
+        "layers.19.qkv",
+        "layers.2.qkv",
+        "layers.23.fc1",
+        "layers.23.qkv",
+        "layers.7.qkv",
+        "layers.9.fc1"
+      ],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401,
+        "task_ranking": 15.892166674137115
+      },
+      "validation_mean_nll": 2.6807481659368526
+    },
+    "Budget_DevSelected": {
+      "alpha": {
+        "layers.0.qkv": 0.7,
+        "layers.0.fc1": 0.7,
+        "layers.1.qkv": 0.7,
+        "layers.1.fc1": 0.7,
+        "layers.2.qkv": 0.7,
+        "layers.2.fc1": 0.7,
+        "layers.3.qkv": 0.7,
+        "layers.3.fc1": 0.7,
+        "layers.4.qkv": 0.7,
+        "layers.4.fc1": 0.7,
+        "layers.5.qkv": 0.7,
+        "layers.5.fc1": 0.7,
+        "layers.6.qkv": 0.7,
+        "layers.6.fc1": 0.7,
+        "layers.7.qkv": 0.7,
+        "layers.7.fc1": 0.7,
+        "layers.8.qkv": 0.7,
+        "layers.8.fc1": 0.7,
+        "layers.9.qkv": 0.7,
+        "layers.9.fc1": 0.7,
+        "layers.10.qkv": 0.7,
+        "layers.10.fc1": 0.7,
+        "layers.11.qkv": 0.7,
+        "layers.11.fc1": 0.7,
+        "layers.12.qkv": 0.7,
+        "layers.12.fc1": 0.7,
+        "layers.13.qkv": 0.7,
+        "layers.13.fc1": 0.7,
+        "layers.14.qkv": 0.7,
+        "layers.14.fc1": 0.7,
+        "layers.15.qkv": 0.7,
+        "layers.15.fc1": 0.7,
+        "layers.16.qkv": 0.7,
+        "layers.16.fc1": 0.7,
+        "layers.17.qkv": 0.7,
+        "layers.17.fc1": 0.7,
+        "layers.18.qkv": 0.7,
+        "layers.18.fc1": 0.7,
+        "layers.19.qkv": 0.7,
+        "layers.19.fc1": 0.7,
+        "layers.20.qkv": 0.7,
+        "layers.20.fc1": 0.7,
+        "layers.21.qkv": 0.7,
+        "layers.21.fc1": 0.7,
+        "layers.22.qkv": 0.7,
+        "layers.22.fc1": 0.7,
+        "layers.23.qkv": 0.7,
+        "layers.23.fc1": 0.7
+      },
+      "group_options": {
+        "layers.0.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.0.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.1.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.2.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.3.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.4.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.5.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.6.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.7.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.8.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.9.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.10.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.11.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.12.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.13.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.14.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.15.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.16.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.17.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.18.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.19.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.20.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.21.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.22.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.qkv": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        },
+        "layers.23.fc1": {
+          "alpha": 0.7,
+          "shift": 1,
+          "activation_clip": 1.0,
+          "weight_clip": 1.0
+        }
+      },
+      "fine_groups": [
+        "layers.10.fc1",
+        "layers.15.qkv",
+        "layers.17.fc1",
+        "layers.22.fc1",
+        "layers.23.fc1",
+        "layers.23.qkv",
+        "layers.4.qkv",
+        "layers.5.qkv"
+      ],
+      "preparation": {
+        "shared_calibration": 5.050277980975807,
+        "dev_grid_search": 4.459608773002401,
+        "task_ranking": 15.892166674137115
+      },
+      "validation_mean_nll": 2.6789478686457744
+    }
+  },
+  "finished_at_utc": "2026-11-18T10:11:41.380579+00:00",
+  "frozen_at_utc": "2026-11-18T11:25:28.596274+00:00",
+  "development_code_revision": "a0e6c0412c726a44fac369ab3f79fb2b4c5a92ff73de73375162c00ae467d25d",
+  "development_choices_sha256": "3ef7aa586506f8546a038ec81157fe2ddf46824a4e335f0fa05b48f332c7fc1d",
+  "test_data_sha256": "8f83fd22ee66a6500f8696b3a31a957c0c42762c7e174bdc0cde71c06867d705"
+}

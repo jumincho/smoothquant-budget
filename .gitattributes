@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.woff2 binary
+
+# Recorded runs: diffs of 2048-window JSON files are not useful to read.
+results/evidence/** -diff linguist-generated
+results/findings.json linguist-generated

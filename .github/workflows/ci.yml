@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint and tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the package with development tools
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check --output-format=github .
+
+      - name: Check formatting (ruff)
+        run: ruff format --check .
+
+      - name: Unit tests (pytest)
+        run: pytest
+
+      - name: Check every recorded number against its evidence
+        if: matrix.python-version == '3.13'
+        run: |
+          {
+            echo '### Evidence checks'
+            echo '```'
+            sqbudget verify
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  model:
+    name: Model code on CPU PyTorch (types and tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          # Hashing the workflow too gives this job its own cache (it holds torch).
+          cache-dependency-path: |
+            pyproject.toml
+            .github/workflows/ci.yml
+
+      - name: Install CPU-only PyTorch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install the package with the model extra
+        run: python -m pip install -e ".[model,dev]"
+
+      - name: Type-check (mypy, strict)
+        run: mypy
+
+      - name: Tests, including a tiny random OPT model (offline)
+        env:
+          # Fail instead of skipping when an optional dependency is missing, and
+          # prove that no test reaches the Hugging Face Hub.
+          SQBUDGET_REQUIRE_EXTRAS: "1"
+          HF_HUB_OFFLINE: "1"
+        run: pytest -rs
+
+  site:
+    name: Demo page (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Unit tests for the page's math, data and text
+        run: node --test site/test/*.test.mjs
+
+      - name: Build the page
+        run: bash scripts/build_site.sh _site
