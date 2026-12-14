@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>smoothquant-budget: SmoothQuant W8A8 with a budget for finer INT8 scales</title>
+  <meta name="description" content="SmoothQuant W8A8 reproduced on OPT, and a way to spend a small budget of finer INT8 scales where they help most. Every number comes from recorded runs.">
+  <meta property="og:title" content="smoothquant-budget">
+  <meta property="og:description" content="Spend finer INT8 scales where they help most. SmoothQuant on OPT, block ranking, real INT8 kernels.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="bar__name" data-repo href="https://github.com/jumincho/smoothquant-budget">smoothquant-budget</a>
+    <nav class="bar__nav" aria-label="Page">
+      <a href="#method" data-i18n="navMethod">Method</a>
+      <a href="#budget" data-i18n="navBudget">Budget</a>
+      <a href="#results" data-i18n="navResults">Results</a>
+      <a href="#reproduce" data-i18n="navReproduce">Reproduce</a>
+      <a data-repo href="https://github.com/jumincho/smoothquant-budget" data-i18n="navSource">Source</a>
+      <button class="lang" type="button" id="lang">한국어</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero__text">
+        <p class="eyebrow" data-i18n="eyebrow">SmoothQuant W8A8 on OPT, plus a budget for finer scales</p>
+        <h1 id="title" data-i18n="title">Spend finer INT8 scales where they help most</h1>
+        <p class="lede" data-i18n="lede">SmoothQuant lets OPT run with 8-bit weights and activations by moving activation outliers into the weights.</p>
+      </div>
+
+      <figure class="screen" aria-labelledby="hero-caption">
+        <div class="screen__tabs" role="radiogroup" aria-label="Quantization">
+          <button type="button" role="radio" data-state="fp16" data-i18n="heroFp16">FP16</button>
+          <button type="button" role="radio" data-state="naive" data-i18n="heroNaive">INT8, one scale</button>
+          <button type="button" role="radio" data-state="smooth" data-i18n="heroSmooth">SmoothQuant INT8</button>
+          <button type="button" class="screen__play" id="hero-play" data-i18n="heroPause">Pause</button>
+        </div>
+        <canvas id="hero" width="640" height="240" role="img" aria-label=""></canvas>
+        <div class="screen__readout">
+          <span><span data-i18n="heroError">Error on the ordinary channels</span> <b id="hero-error">0%</b></span>
+          <span><span data-i18n="heroLevels">Distinct values</span> <b id="hero-levels">0</b></span>
+        </div>
+        <figcaption id="hero-caption" data-i18n="heroCaption">Simulated activations, 24 tokens by 64 channels, with three outlier channels.</figcaption>
+      </figure>
+
+      <ul class="stats" id="stats" aria-live="polite">
+        <li class="stat"><b class="stat__value" data-stat="gap"></b><span class="stat__label" data-i18n="statGap"></span><span class="stat__note" data-i18n="statGapNote"></span></li>
+        <li class="stat"><b class="stat__value" data-stat="rank"></b><span class="stat__label" data-i18n="statRank"></span><span class="stat__note" data-stat-note="rank"></span></li>
+        <li class="stat"><b class="stat__value" data-stat="share"></b><span class="stat__label" data-i18n="statShare"></span><span class="stat__note" data-i18n="statShareNote"></span></li>
+        <li class="stat"><b class="stat__value" data-stat="speed"></b><span class="stat__label" data-i18n="statSpeed"></span><span class="stat__note" data-i18n="statSpeedNote"></span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="section__head">
+        <h2 id="method-title" data-i18n="methodTitle">Why SmoothQuant works</h2>
+        <p data-i18n="methodBody1"></p>
+        <p data-i18n="methodBody2"></p>
+        <p class="formula" aria-label="s sub j equals max of absolute X sub j to the power alpha, divided by max of absolute W sub j to the power one minus alpha">
+          s<sub>j</sub> = max|X<sub>j</sub>|<sup>α</sup> / max|W<sub>j</sub>|<sup>1−α</sup>
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="slider">
+          <label for="alpha"><span data-i18n="alphaLabel">Migration strength α</span> <output id="alpha-value" for="alpha">0.50</output></label>
+          <input id="alpha" type="range" min="0" max="1" step="0.05" value="0.5">
+          <div class="slider__marks" aria-hidden="true">
+            <span style="--at: 0.5" data-i18n="alphaPaper">0.5 in the paper</span>
+            <span style="--at: 0.7" data-i18n="alphaShifted">0.7 in the shifted recipe</span>
+          </div>
+        </div>
+        <div class="readout">
+          <span data-i18n="alphaError">Output error with INT8 on both sides</span>
+          <b id="alpha-error">0%</b>
+          <span class="readout__note" id="alpha-plain"></span>
+        </div>
+        <div class="grid3">
+          <figure class="chart" id="chart-act"></figure>
+          <figure class="chart" id="chart-w"></figure>
+          <figure class="chart" id="chart-curve"></figure>
+        </div>
+        <p class="note" data-i18n="simulated">Simulated matrices.</p>
+      </div>
+    </section>
+
+    <section class="section" id="budget" aria-labelledby="budget-title">
+      <div class="section__head">
+        <h2 id="budget-title" data-i18n="budgetTitle">Which 8 of 48 groups get finer scales?</h2>
+        <p data-i18n="budgetBody1"></p>
+        <p data-i18n="budgetBody2"></p>
+      </div>
+
+      <div class="panel">
+        <div class="controls">
+          <div class="segmented" role="radiogroup" aria-label="Layout" id="layouts">
+            <button type="button" role="radio" data-layout="none" data-i18n="layoutNone">None</button>
+            <button type="button" role="radio" data-layout="uniform" data-i18n="layoutUniform">Evenly spaced</button>
+            <button type="button" role="radio" data-layout="ranked" data-i18n="layoutRanked">Ranked</button>
+            <button type="button" role="radio" data-layout="all" data-i18n="layoutAll">All 48</button>
+          </div>
+          <div class="segmented" role="radiogroup" id="seeds" aria-labelledby="seed-label">
+            <span class="segmented__label" id="seed-label" data-i18n="seedLabel">Calibration seed</span>
+            <button type="button" role="radio" data-seed="42">42</button>
+            <button type="button" role="radio" data-seed="43">43</button>
+          </div>
+        </div>
+
+        <figure class="map" id="map">
+          <figcaption>
+            <span class="chart__title" data-i18n="mapTitle">Error drop when one group turns fine</span>
+            <span class="chart__note" data-i18n="mapNote"></span>
+          </figcaption>
+          <div class="map__grid" id="map-grid" role="group" aria-label="Layers 0 to 23, QKV and FC1"></div>
+          <div class="map__legend" aria-hidden="true">
+            <span data-i18n="mapLow">Smaller gain</span>
+            <span class="map__ramp"></span>
+            <span data-i18n="mapHigh">Larger gain</span>
+            <span class="map__ring"></span>
+            <span data-i18n="mapFine">Fine in this layout</span>
+          </div>
+        </figure>
+
+        <div class="budget">
+          <div class="meter">
+            <div class="meter__row"><span data-i18n="budgetWeights">Extra weight scales</span><b id="budget-weights">0</b></div>
+            <div class="meter__row"><span data-i18n="budgetActs">Extra activation scales per 512-token window</span><b id="budget-acts">0</b></div>
+            <div class="meter__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="budget-bar"><span></span></div>
+            <div class="meter__row meter__row--small"><span id="budget-groups"></span><span id="budget-share"></span></div>
+          </div>
+          <figure class="chart" id="chart-ladder"></figure>
+          <figure class="chart" id="chart-share"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="section__head">
+        <h2 id="results-title" data-i18n="resultsTitle">Results</h2>
+      </div>
+      <div class="panel">
+        <figure class="chart" id="chart-repro"></figure>
+      </div>
+      <div class="panel">
+        <figure class="chart chart--wide" id="chart-forest"></figure>
+        <p class="note" data-i18n="forestRange"></p>
+      </div>
+      <div class="panel">
+        <div class="serving">
+          <figure class="chart" id="chart-latency"></figure>
+          <ul class="tiles">
+            <li class="tile"><span class="tile__label" data-i18n="memoryTitle">Peak GPU memory</span><b class="tile__value" id="memory-value"></b><span class="tile__note" id="memory-note"></span></li>
+            <li class="tile"><span class="tile__label" data-i18n="pplTitle">Perplexity on 1,024 scored tokens</span><b class="tile__value" id="ppl-value"></b><span class="tile__note" data-i18n="pplNote"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reproduce" aria-labelledby="reproduce-title">
+      <div class="section__head">
+        <h2 id="reproduce-title" data-i18n="reproduceTitle">Reproduce it</h2>
+        <p data-i18n="reproduceBody"></p>
+      </div>
+      <ol class="steps">
+        <li><span data-i18n="reproduceStep1">Check the recorded evidence</span><pre><code data-repo-text>pip install "sqbudget @ git+https://github.com/jumincho/smoothquant-budget"
+sqbudget verify</code></pre></li>
+        <li><span data-i18n="reproduceStep2">Count the budget of a layout</span><pre><code>sqbudget budget --model opt-1.3b --layout uniform --per-role 4</code></pre></li>
+        <li><span data-i18n="reproduceStep3">Rank the groups and score the layouts on a GPU</span><pre><code data-repo-text>pip install "sqbudget[model] @ git+https://github.com/jumincho/smoothquant-budget"
+sqbudget rank --seed 42 --out rankings/seed42.json
+sqbudget evaluate --seed 42 --data c4:3 --method shifted uniform ranked fine-all \
+  --scores rankings/seed42.json</code></pre></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://arxiv.org/abs/2211.10438" data-i18n="footerPaper">Based on SmoothQuant by Xiao et al., ICML 2023</a>
+    <a data-repo href="https://github.com/jumincho/smoothquant-budget" data-i18n="footerSource">Source on GitHub</a>
+    <span data-i18n="footerCode">Code under the MIT License</span>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <p class="status" id="status" role="status" data-i18n="loading">Loading the recorded results</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "smoothquant-budget-site",
+  "private": true,
+  "description": "The demo page. Plain modules with no dependencies, tested with node:test.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "bash ../scripts/build_site.sh ../_site"
+  }
+}

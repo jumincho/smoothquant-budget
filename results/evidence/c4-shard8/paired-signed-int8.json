@@ -1,0 +1,749 @@
+{
+  "profile_id": "native_opt13_eighth_cross_backend_w8a8",
+  "scope": "Actual signed W8A8 cross-backend repeat on the already-open eighth C4 cohort using unchanged WikiText-frozen Ranked4, Uniform4, Ranked8, and Ranked6 plus a pristine FP16 reference. Full 2048-window cohort in both seeds, no map selection, retuning, guard feedback, or additional independent test.",
+  "signed_registration_sha256": "c47e2fa4984912bae25b64dbb373197e553cf60e73e221805901565c532224e9",
+  "qdq_registry_sha256": "f59dfe4fa60576386497842e50299124dd4d072ee985024086943cc0841c3878",
+  "test": {
+    "model_id": "facebook/opt-1.3b",
+    "model_revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+    "length": 512,
+    "manifest_sha256": "ebac401adf38059f402b88578efeec65fe1e5929ffb297d132517d78d142f77d",
+    "window_count": 2048,
+    "document_count": 1058,
+    "valid_target_count": 1046528,
+    "token_sha256": "ad320f617382fc776db3d2b17907bf74c8926ca86c74c95368a74823a5e67fb4",
+    "target_mask_sha256": "3892e676e49b35407fe3fe5ee7c4e418d40be5e1e7d413882c56b659bea56c18"
+  },
+  "bootstrap": {
+    "cluster": "same C4 document across both seeds and its windows",
+    "resamples": 10000,
+    "seed": 24906
+  },
+  "environment": {
+    "42": {
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "gpu_uuid": "2",
+      "sm": [
+        8,
+        6
+      ],
+      "cuda": "12.6",
+      "torch": "2.14.1+cu126",
+      "triton": "3.8.0"
+    },
+    "43": {
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "gpu_uuid": "3",
+      "sm": [
+        8,
+        6
+      ],
+      "cuda": "12.6",
+      "torch": "2.14.1+cu126",
+      "triton": "3.8.0"
+    }
+  },
+  "native_raw_sha256": {
+    "42": "f1f349179bebc969bdd5ff60fc981251d54de4ddb975369a686256b1cdf581af",
+    "43": "89339d27baa64d6aad202f7055cfa43894cfd2f62a96c19925349171d6db069d"
+  },
+  "scoring": {
+    "batch_size": 1,
+    "length": 512,
+    "windows": 2048,
+    "documents": 1058,
+    "targets_per_seed": 1046528,
+    "quality_repetitions_per_mode": 2,
+    "max_own_mean_nll_range": 0.002,
+    "warmup": 8,
+    "timing_repetitions": 20,
+    "noninferiority_margin_nats_per_token": 0.001
+  },
+  "all_own_nll_gates_passed": true,
+  "arms_by_seed": {
+    "42": {
+      "Ranked4": {
+        "physical_weight_scale_bytes": 57616,
+        "activation_scale_values": 5278,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 27.900879859924316,
+          "cuda_graph": 19.197952270507812
+        }
+      },
+      "Uniform4": {
+        "physical_weight_scale_bytes": 57616,
+        "activation_scale_values": 5278,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 31.326207160949707,
+          "cuda_graph": 19.348495483398438
+        }
+      },
+      "Ranked8": {
+        "physical_weight_scale_bytes": 114944,
+        "activation_scale_values": 10388,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 36.53800010681152,
+          "cuda_graph": 19.371472358703613
+        }
+      },
+      "Ranked6": {
+        "physical_weight_scale_bytes": 86280,
+        "activation_scale_values": 7833,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 30.901455879211426,
+          "cuda_graph": 19.382911682128906
+        }
+      },
+      "F": {
+        "physical_weight_scale_bytes": 0,
+        "activation_scale_values": 0,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 34.01126480102539,
+          "cuda_graph": 33.20345497131348
+        }
+      }
+    },
+    "43": {
+      "Ranked8": {
+        "physical_weight_scale_bytes": 114944,
+        "activation_scale_values": 10388,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 29.910527229309082,
+          "cuda_graph": 18.63270378112793
+        }
+      },
+      "Uniform4": {
+        "physical_weight_scale_bytes": 57616,
+        "activation_scale_values": 5278,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 33.31332778930664,
+          "cuda_graph": 18.969663619995117
+        }
+      },
+      "Ranked4": {
+        "physical_weight_scale_bytes": 57616,
+        "activation_scale_values": 5278,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 32.95719909667969,
+          "cuda_graph": 18.95687961578369
+        }
+      },
+      "F": {
+        "physical_weight_scale_bytes": 0,
+        "activation_scale_values": 0,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 33.44947052001953,
+          "cuda_graph": 32.36550331115723
+        }
+      },
+      "Ranked6": {
+        "physical_weight_scale_bytes": 86280,
+        "activation_scale_values": 7833,
+        "exact_four_passes": true,
+        "own_nll_range": 0.0,
+        "passes_own_nll_gate": true,
+        "latency_ms": {
+          "eager": 33.19476890563965,
+          "cuda_graph": 18.98529624938965
+        }
+      }
+    }
+  },
+  "modes": {
+    "eager": {
+      "contrast_values": {
+        "Ranked4_minus_Uniform4": {
+          "pooled": {
+            "delta_nll": -0.0037696190358826676,
+            "relative_ppl_change_percent": -0.376252294136943,
+            "ci95": [
+              -0.004020253549410169,
+              -0.003519043397731939
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": -0.004126882762875984,
+              "relative_ppl_change_percent": -0.41183788843985314,
+              "ci95": [
+                -0.0044765307286197785,
+                -0.0037750957789027743
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": -0.0034123553088893513,
+              "relative_ppl_change_percent": -0.3406539841206885,
+              "ci95": [
+                -0.0037397399820043786,
+                -0.003090990255945411
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked4_minus_Ranked8": {
+          "pooled": {
+            "delta_nll": 0.000440869578789125,
+            "relative_ppl_change_percent": 0.044096677606512515,
+            "ci95": [
+              0.0002558998980066323,
+              0.0006301873160793726
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.00027165113567372825,
+              "relative_ppl_change_percent": 0.027168803618476425,
+              "ci95": [
+                -8.58845498991231e-06,
+                0.0005524802394687156
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.0006100880219045218,
+              "relative_ppl_change_percent": 0.061027416345407606,
+              "ci95": [
+                0.0003428794889241133,
+                0.0008772100032138325
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked4_minus_Ranked6": {
+          "pooled": {
+            "delta_nll": 0.0002022690459568265,
+            "relative_ppl_change_percent": 0.020228950371960343,
+            "ci95": [
+              7.732518536752558e-06,
+              0.0003974646800661096
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.00011191958809406323,
+              "relative_ppl_change_percent": 0.011192585132482002,
+              "ci95": [
+                -0.00014023656667632955,
+                0.0003706168674476244
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.00029261850381958975,
+              "relative_ppl_change_percent": 0.029266132079022268,
+              "ci95": [
+                2.0133991566217506e-05,
+                0.0005637990231983723
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked6_minus_Ranked8": {
+          "pooled": {
+            "delta_nll": 0.0002386005328322985,
+            "relative_ppl_change_percent": 0.02386290002034974,
+            "ci95": [
+              5.823007920338017e-05,
+              0.00041331863840370173
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.000159731547579665,
+              "relative_ppl_change_percent": 0.015974430534257445,
+              "ci95": [
+                -0.0001139013028798082,
+                0.00043514910562354297
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.00031746951808493196,
+              "relative_ppl_change_percent": 0.03175199168656063,
+              "ci95": [
+                8.079240512945835e-05,
+                0.0005515923439126611
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        }
+      },
+      "same_policy_signed_minus_qdq": {
+        "Ranked4": {
+          "pooled": {
+            "delta_nll": 0.00010558855792766332,
+            "relative_ppl_change_percent": 0.010559413259565126,
+            "ci95": [
+              -9.667165519044183e-05,
+              0.0003074206741343803
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 6.460331912551607e-05,
+              "relative_ppl_change_percent": 0.006460540596487576,
+              "ci95": [
+                -0.0002066892580760862,
+                0.0003356622261327249
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.00014657379672981054,
+              "relative_ppl_change_percent": 0.014658453919360258,
+              "ci95": [
+                -0.00013731751176579833,
+                0.0004285221545315897
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Uniform4": {
+          "pooled": {
+            "delta_nll": 6.222400683071283e-05,
+            "relative_ppl_change_percent": 0.006222594278437993,
+            "ci95": [
+              -0.00019094367452272576,
+              0.00031297240902635327
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 4.671646260206247e-05,
+              "relative_ppl_change_percent": 0.004671755383299424,
+              "ci95": [
+                -0.0003223059983471396,
+                0.00041691590855713666
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 7.773155105936317e-05,
+              "relative_ppl_change_percent": 0.007773457223465793,
+              "ci95": [
+                -0.0002587190841413925,
+                0.00042030633851994527
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked8": {
+          "pooled": {
+            "delta_nll": -7.519381824304913e-05,
+            "relative_ppl_change_percent": -0.007519099125875584,
+            "ci95": [
+              -0.0002660509772403005,
+              0.00011901702277425529
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 2.003448273541876e-05,
+              "relative_ppl_change_percent": 0.0020034683427008243,
+              "ci95": [
+                -0.0002649350823631184,
+                0.0003075270705086236
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": -0.000170422119221517,
+              "relative_ppl_change_percent": -0.017040759819707,
+              "ci95": [
+                -0.0004380100640857327,
+                9.701462137465429e-05
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked6": {
+          "pooled": {
+            "delta_nll": 6.583738441482449e-05,
+            "relative_ppl_change_percent": 0.006583955174298126,
+            "ci95": [
+              -0.00013591178896718345,
+              0.000266884387379067
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.00012702395986408403,
+              "relative_ppl_change_percent": 0.012703202774887507,
+              "ci95": [
+                -0.00015584432834312697,
+                0.0003987682084553848
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 4.65080896556494e-06,
+              "relative_ppl_change_percent": 0.0004650819780593723,
+              "ci95": [
+                -0.0002681274886833137,
+                0.0002733168028562376
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        }
+      },
+      "paired_quality_gates": {
+        "superior_to_uniform": true,
+        "noninferior_to_eight": true,
+        "joint_gate_passed": true
+      },
+      "joint_numeric_and_quality_gate_passed": true
+    },
+    "cuda_graph": {
+      "contrast_values": {
+        "Ranked4_minus_Uniform4": {
+          "pooled": {
+            "delta_nll": -0.0037696190358826676,
+            "relative_ppl_change_percent": -0.376252294136943,
+            "ci95": [
+              -0.004020253549410169,
+              -0.003519043397731939
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": -0.004126882762875984,
+              "relative_ppl_change_percent": -0.41183788843985314,
+              "ci95": [
+                -0.0044765307286197785,
+                -0.0037750957789027743
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": -0.0034123553088893513,
+              "relative_ppl_change_percent": -0.3406539841206885,
+              "ci95": [
+                -0.0037397399820043786,
+                -0.003090990255945411
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked4_minus_Ranked8": {
+          "pooled": {
+            "delta_nll": 0.000440869578789125,
+            "relative_ppl_change_percent": 0.044096677606512515,
+            "ci95": [
+              0.0002558998980066323,
+              0.0006301873160793726
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.00027165113567372825,
+              "relative_ppl_change_percent": 0.027168803618476425,
+              "ci95": [
+                -8.58845498991231e-06,
+                0.0005524802394687156
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.0006100880219045218,
+              "relative_ppl_change_percent": 0.061027416345407606,
+              "ci95": [
+                0.0003428794889241133,
+                0.0008772100032138325
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked4_minus_Ranked6": {
+          "pooled": {
+            "delta_nll": 0.0002022690459568265,
+            "relative_ppl_change_percent": 0.020228950371960343,
+            "ci95": [
+              7.732518536752558e-06,
+              0.0003974646800661096
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.00011191958809406323,
+              "relative_ppl_change_percent": 0.011192585132482002,
+              "ci95": [
+                -0.00014023656667632955,
+                0.0003706168674476244
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.00029261850381958975,
+              "relative_ppl_change_percent": 0.029266132079022268,
+              "ci95": [
+                2.0133991566217506e-05,
+                0.0005637990231983723
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked6_minus_Ranked8": {
+          "pooled": {
+            "delta_nll": 0.0002386005328322985,
+            "relative_ppl_change_percent": 0.02386290002034974,
+            "ci95": [
+              5.823007920338017e-05,
+              0.00041331863840370173
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.000159731547579665,
+              "relative_ppl_change_percent": 0.015974430534257445,
+              "ci95": [
+                -0.0001139013028798082,
+                0.00043514910562354297
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.00031746951808493196,
+              "relative_ppl_change_percent": 0.03175199168656063,
+              "ci95": [
+                8.079240512945835e-05,
+                0.0005515923439126611
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        }
+      },
+      "same_policy_signed_minus_qdq": {
+        "Ranked4": {
+          "pooled": {
+            "delta_nll": 0.00010558855792766332,
+            "relative_ppl_change_percent": 0.010559413259565126,
+            "ci95": [
+              -9.667165519044183e-05,
+              0.0003074206741343803
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 6.460331912551607e-05,
+              "relative_ppl_change_percent": 0.006460540596487576,
+              "ci95": [
+                -0.0002066892580760862,
+                0.0003356622261327249
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 0.00014657379672981054,
+              "relative_ppl_change_percent": 0.014658453919360258,
+              "ci95": [
+                -0.00013731751176579833,
+                0.0004285221545315897
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Uniform4": {
+          "pooled": {
+            "delta_nll": 6.222400683071283e-05,
+            "relative_ppl_change_percent": 0.006222594278437993,
+            "ci95": [
+              -0.00019094367452272576,
+              0.00031297240902635327
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 4.671646260206247e-05,
+              "relative_ppl_change_percent": 0.004671755383299424,
+              "ci95": [
+                -0.0003223059983471396,
+                0.00041691590855713666
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 7.773155105936317e-05,
+              "relative_ppl_change_percent": 0.007773457223465793,
+              "ci95": [
+                -0.0002587190841413925,
+                0.00042030633851994527
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked8": {
+          "pooled": {
+            "delta_nll": -7.519381824304913e-05,
+            "relative_ppl_change_percent": -0.007519099125875584,
+            "ci95": [
+              -0.0002660509772403005,
+              0.00011901702277425529
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 2.003448273541876e-05,
+              "relative_ppl_change_percent": 0.0020034683427008243,
+              "ci95": [
+                -0.0002649350823631184,
+                0.0003075270705086236
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": -0.000170422119221517,
+              "relative_ppl_change_percent": -0.017040759819707,
+              "ci95": [
+                -0.0004380100640857327,
+                9.701462137465429e-05
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        },
+        "Ranked6": {
+          "pooled": {
+            "delta_nll": 6.583738441482449e-05,
+            "relative_ppl_change_percent": 0.006583955174298126,
+            "ci95": [
+              -0.00013591178896718345,
+              0.000266884387379067
+            ],
+            "documents": 1058,
+            "targets_per_seed": 1046528
+          },
+          "by_seed": {
+            "42": {
+              "delta_nll": 0.00012702395986408403,
+              "relative_ppl_change_percent": 0.012703202774887507,
+              "ci95": [
+                -0.00015584432834312697,
+                0.0003987682084553848
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            },
+            "43": {
+              "delta_nll": 4.65080896556494e-06,
+              "relative_ppl_change_percent": 0.0004650819780593723,
+              "ci95": [
+                -0.0002681274886833137,
+                0.0002733168028562376
+              ],
+              "documents": 1058,
+              "targets_per_seed": 1046528
+            }
+          }
+        }
+      },
+      "paired_quality_gates": {
+        "superior_to_uniform": true,
+        "noninferior_to_eight": true,
+        "joint_gate_passed": true
+      },
+      "joint_numeric_and_quality_gate_passed": true
+    }
+  }
+}

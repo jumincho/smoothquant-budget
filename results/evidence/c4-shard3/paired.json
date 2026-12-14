@@ -1,0 +1,47 @@
+{
+  "phase": "primary_w8a8",
+  "model_id": "facebook/opt-1.3b",
+  "profile_id": "budgeted_both_w8a8",
+  "candidate": "Budget_DevSelected",
+  "baseline": "Budget_Uniform",
+  "delta_nll_seed_mean": -0.003977766770818462,
+  "relative_ppl_change_percent": -0.39698659359413935,
+  "paired_document_ci95": [
+    -0.004265016375480284,
+    -0.0036845371157828667
+  ],
+  "both_seeds_improve": true,
+  "interval_entirely_below_zero": true,
+  "independent_document_count": 962,
+  "seed_results": [
+    {
+      "id": "budget-13-s42-a8",
+      "seed": 42,
+      "dataset_fingerprint": "fc0a733a02621ba76e23f003cbfc89c1a0150fc14df7a69bbc5727a9b3ad3c73",
+      "delta_nll": -0.004053436881277543,
+      "candidate_ppl": 18.063066467210316,
+      "baseline_ppl": 18.136432558976043,
+      "document_count": 962,
+      "valid_targets": 1046528,
+      "ci95": [
+        -0.004426779559437414,
+        -0.0036759511514744434
+      ]
+    },
+    {
+      "id": "budget-13-s43-a8",
+      "seed": 43,
+      "dataset_fingerprint": "fc0a733a02621ba76e23f003cbfc89c1a0150fc14df7a69bbc5727a9b3ad3c73",
+      "delta_nll": -0.0039020966603593816,
+      "candidate_ppl": 18.0719353396797,
+      "baseline_ppl": 18.142591542227862,
+      "document_count": 962,
+      "valid_targets": 1046528,
+      "ci95": [
+        -0.004264263842509953,
+        -0.003524578366090798
+      ]
+    }
+  ],
+  "registry_sha256": "e2c1eb269076d7163646780b12e62e94ca0ae1046bd50082ecc2ed1bb3b29853"
+}
