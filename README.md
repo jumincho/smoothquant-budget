@@ -293,3 +293,8 @@ compute capability 8.0 or newer and skip elsewhere.
 
 MIT, see [LICENSE](LICENSE). SmoothQuant is the work of Xiao et al.,
 [ICML 2023](https://arxiv.org/abs/2211.10438).
+
+## Credits
+
+The December 2026 remake of this project, including the demo page and these READMEs, was done
+by Claude in Claude Duet, using the [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer).

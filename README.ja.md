@@ -231,3 +231,7 @@ python scripts/make_figures.py --check
 ## ライセンス
 
 MIT です。[LICENSE](LICENSE) を参照してください。SmoothQuant は Xiao らによる研究で、[ICML 2023](https://arxiv.org/abs/2211.10438) で発表されました。
+
+## クレジット
+
+2026 年 12 月のリメイク（デモページとこれらの README を含む）は Claude が Claude Duet で行い、[Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer) を利用しました。

@@ -280,3 +280,8 @@ Hugging Face Hub는 오프라인으로 둡니다. Triton 커널 테스트는 com
 
 MIT, [LICENSE](LICENSE)를 보세요. SmoothQuant는 Xiao 외의 연구입니다,
 [ICML 2023](https://arxiv.org/abs/2211.10438).
+
+## 크레딧
+
+이 프로젝트의 2026년 12월 리메이크는 데모 페이지와 README까지 포함해 Claude가 Claude Duet에서
+작업했으며, [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)를 사용했습니다.

@@ -15,7 +15,10 @@ const MUTED = "#4a4a4a";
 const SCORE_RAMP = ["#22303f", "#1b64be", "#6aabf1", "#cce3fd"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let lang = localStorage.getItem("lang") || (navigator.language.startsWith("ko") ? "ko" : "en");
+// The page starts in English. A language picked with the switch is kept under this page's own
+// key. The demos on this site used to share the key "lang", which is no longer read.
+const LANG_KEY = "smoothquant-budget.language";
+let lang = savedLanguage() ?? "en";
 const t = (key, values) => fill(STRINGS[lang][key] ?? key, values);
 const locale = () => (lang === "ko" ? "ko-KR" : "en-US");
 
@@ -34,6 +37,15 @@ const topW = Math.max(...sweep.flatMap((r) => [...r.weightRange]));
 
 // ------------------------------------------------------------------ language
 
+function savedLanguage() {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    return saved === "ko" || saved === "en" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
 function applyLanguage() {
   document.documentElement.lang = lang;
   for (const el of $$("[data-i18n]")) el.textContent = t(el.dataset.i18n);
@@ -45,7 +57,11 @@ function applyLanguage() {
 
 $("#lang").addEventListener("click", () => {
   lang = lang === "en" ? "ko" : "en";
-  localStorage.setItem("lang", lang);
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // Storage can be off in private windows. The choice then lasts for this visit only.
+  }
   applyLanguage();
 });
 
